@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Golden Crumb Bakery | Special Occasion Cakes</title>
+<style>
+  /* BRAND: change these colours and the whole site restyles */
+  :root {
+    --cream: #fbf3e6;
+    --cream-2: #f3e5cc;
+    --brown: #5a3825;
+    --brown-2: #8a5a3b;
+    --caramel: #c98a4b;
+    --card: #fffaf1;
+    --text: #3a251a;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --cream: #1e1610; --cream-2: #2a1f17; --brown: #f0dcc0; --brown-2: #d9b48a; --caramel: #e0a064; --card: #281d15; --text: #f3e6d4; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --cream: #1e1610; --cream-2: #2a1f17; --brown: #f0dcc0; --brown-2: #d9b48a; --caramel: #e0a064; --card: #281d15; --text: #f3e6d4; color-scheme: dark; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  body { margin: 0; background: var(--cream); color: var(--text); font-family: Georgia, "Times New Roman", serif; line-height: 1.65; }
+  h1, h2, h3 { color: var(--brown); line-height: 1.2; }
+  a { color: inherit; }
+
+  /* Sticky top bar */
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+         padding: .7rem 1.2rem; background: var(--cream); border-bottom: 1px solid var(--cream-2); }
+  .logo { font-weight: bold; color: var(--brown); font-size: 1.1rem; }
+  .bar nav a { text-decoration: none; margin-left: .9rem; font-size: .9rem; color: var(--brown-2); }
+
+  /* Photo placeholders: replace with <img src="your-photo.jpg"> later */
+  .photo { display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem;
+           background: linear-gradient(135deg, var(--cream-2), var(--caramel)); color: var(--brown);
+           border-radius: 16px; font-size: .85rem; font-style: italic; min-height: 11rem; }
+
+  .hero { text-align: center; padding: 3rem 1.5rem 2rem; max-width: 46rem; margin: 0 auto; }
+  .hero small { letter-spacing: .15em; text-transform: uppercase; color: var(--caramel); }
+  .hero h1 { font-size: 2.5rem; margin: .6rem 0; }
+  .hero p { max-width: 32rem; margin: 0 auto 1.4rem; }
+  .hero .photo { min-height: 15rem; margin-top: 2rem; font-size: 1rem; }
+
+  .btn { display: inline-block; background: var(--brown); color: var(--cream); padding: .85rem 1.7rem; border-radius: 999px;
+         text-decoration: none; font-weight: bold; }
+  .btn.alt { background: transparent; color: var(--brown); border: 2px solid var(--brown); margin-left: .5rem; }
+  .btn-row { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+
+  /* Trust strip */
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.6rem; padding: 1rem 1.5rem;
+           background: var(--cream-2); font-size: .9rem; color: var(--brown-2); }
+
+  section { max-width: 54rem; margin: 0 auto; padding: 3rem 1.5rem; }
+  h2 { font-size: 1.8rem; text-align: center; margin: 0 0 .4rem; }
+  .sub { text-align: center; opacity: .8; margin: 0 auto 1.8rem; max-width: 32rem; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--cream-2); border-radius: 16px; padding: 1.1rem; }
+  .card h3 { margin: .8rem 0 .2rem; font-size: 1.1rem; }
+  .card p { margin: 0; font-size: .92rem; }
+  .from { color: var(--caramel); font-weight: bold; }
+
+  /* Offer banner */
+  .offer { background: var(--brown); color: var(--cream); text-align: center; padding: 2rem 1.5rem; }
+  .offer h2 { color: var(--cream); }
+  .offer .btn { background: var(--cream); color: var(--brown); margin-top: .8rem; }
+
+  /* Menu tabs */
+  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1.2rem; }
+  .tabs button { font: inherit; cursor: pointer; padding: .45rem 1.1rem; border-radius: 999px; border: 1px solid var(--brown-2);
+                 background: transparent; color: var(--brown-2); }
+  .tabs button.active { background: var(--brown-2); color: var(--cream); }
+  .panel { display: none; background: var(--card); border: 1px solid var(--cream-2); border-radius: 16px; padding: 1rem 1.4rem; }
+  .panel.show { display: block; }
+  .item { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px dashed var(--cream-2); }
+  .item:last-child { border: 0; }
+  .item small { display: block; opacity: .7; }
+  .price { font-weight: bold; white-space: nowrap; color: var(--caramel); }
+
+  /* Story + reviews */
+  .story { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); align-items: center; }
+  .stars { color: var(--caramel); letter-spacing: .1em; }
+  .review small { display: block; margin-top: .5rem; opacity: .7; }
+
+  /* Hours + FAQ */
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 16px; overflow: hidden; }
+  td { padding: .6rem 1.1rem; border-bottom: 1px solid var(--cream-2); }
+  td:last-child { text-align: right; }
+  tr.today td { background: var(--cream-2); font-weight: bold; color: var(--brown); }
+  details { background: var(--card); border: 1px solid var(--cream-2); border-radius: 12px; padding: .8rem 1.1rem; margin-bottom: .6rem; }
+  summary { cursor: pointer; font-weight: bold; color: var(--brown); }
+  details p { margin: .6rem 0 0; }
+
+  .contact { text-align: center; background: var(--cream-2); max-width: none; }
+  footer { text-align: center; padding: 1.5rem; font-size: .85rem; opacity: .65; }
+
+  /* Gentle fade-in as sections scroll into view */
+  .fade { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .fade.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <span class="logo">🥐 Golden Crumb</span>
+  <nav><a href="#cakes">Cakes</a><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#order">Order</a></nav>
+</div>
+
+<div class="hero">
+  <small>Family bakery · Est. 2015</small>
+  <h1>Cakes made for your sweetest moments.</h1>
+  <p>Handmade celebration cakes and warm, fresh bakes, baked slowly with real butter and local flour.</p>
+  <div class="btn-row"><a class="btn" href="#order">Order a special cake</a><a class="btn alt" href="#menu">See the menu</a></div>
+  <div class="photo">📷 Hero photo: a beautiful celebration cake on a wooden table</div>
+</div>
+
+<div class="trust"><span>★ 4.9 from 200+ reviews</span><span>🌾 Local flour</span><span>👩‍🍳 Handmade daily</span><span>🎂 Custom orders welcome</span></div>
+
+<section id="cakes" class="fade">
+  <h2>Our special cakes</h2>
+  <p class="sub">Every cake is designed with you and baked to order.</p>
+  <div class="grid">
+    <div class="card"><div class="photo">📷 Birthday cake</div><h3>Birthday Cakes</h3><p>Any flavour, any theme. <span class="from">From £35</span></p></div>
+    <div class="card"><div class="photo">📷 Wedding cake</div><h3>Wedding Cakes</h3><p>Tiered and elegant. <span class="from">From £180</span></p></div>
+    <div class="card"><div class="photo">📷 Cupcake box</div><h3>Cupcake Boxes</h3><p>Boxes of 6 or 12. <span class="from">From £16</span></p></div>
+  </div>
+</section>
+
+<div class="offer fade">
+  <h2>🎁 10% off your first cake order</h2>
+  <p>Mention “Golden Crumb Welcome” when you order.</p>
+  <a class="btn" href="#order">Claim the offer</a>
+</div>
+
+<section id="menu" class="fade">
+  <h2>Everyday menu</h2>
+  <p class="sub">Fresh from the oven each morning, until it's gone.</p>
+  <div class="tabs">
+    <button class="active" data-p="bread">Bread</button>
+    <button data-p="pastry">Pastries</button>
+    <button data-p="sweet">Sweet Treats</button>
+  </div>
+  <div class="panel show" id="bread">
+    <div class="item"><div>Sourdough Loaf<small>Slow-fermented, crusty</small></div><span class="price">£4.50</span></div>
+    <div class="item"><div>Seeded Wholemeal<small>Hearty and nutty</small></div><span class="price">£4.20</span></div>
+    <div class="item"><div>Cheese &amp; Chive Roll<small>Warm and savoury</small></div><span class="price">£2.40</span></div>
+  </div>
+  <div class="panel" id="pastry">
+    <div class="item"><div>Butter Croissant<small>Flaky and golden</small></div><span class="price">£2.60</span></div>
+    <div class="item"><div>Pain au Chocolat<small>Dark chocolate centre</small></div><span class="price">£2.90</span></div>
+    <div class="item"><div>Cinnamon Swirl<small>Cream cheese glaze</small></div><span class="price">£3.20</span></div>
+  </div>
+  <div class="panel" id="sweet">
+    <div class="item"><div>Victoria Sponge Slice<small>Jam and fresh cream</small></div><span class="price">£3.80</span></div>
+    <div class="item"><div>Chocolate Chip Cookie<small>Baked in small batches</small></div><span class="price">£2.20</span></div>
+    <div class="item"><div>Lemon Drizzle Slice<small>Zesty and moist</small></div><span class="price">£3.50</span></div>
+  </div>
+</section>
+
+<section class="fade">
+  <h2>Our story</h2>
+  <div class="story">
+    <div class="photo">📷 Photo: the owner in the bakery</div>
+    <p>Golden Crumb started in a tiny kitchen with one oven and a lot of love. Today we're still family-run, still baking by hand before sunrise, and still making every cake like it's for our own table. When you order from us, you're ordering from neighbours.</p>
+  </div>
+</section>
+
+<section class="fade">
+  <h2>Kind words</h2>
+  <p class="sub">Placeholder reviews. Swap in real ones from the owner.</p>
+  <div class="grid">
+    <div class="card review"><div class="stars">★★★★★</div><p>“The birthday cake was the star of the party. Gorgeous and delicious.”</p><small>Priya, birthday order</small></div>
+    <div class="card review"><div class="stars">★★★★★</div><p>“Best sourdough in town. I'm here every Saturday.”</p><small>Tom, regular</small></div>
+    <div class="card review"><div class="stars">★★★★★</div><p>“Our wedding cake looked and tasted incredible.”</p><small>Hannah &amp; Josh</small></div>
+  </div>
+</section>
+
+<section id="visit" class="fade">
+  <h2>Visit us</h2>
+  <p class="sub">12 High Street, Anytown · Today's hours are highlighted</p>
+  <table id="hours">
+    <tr data-d="1"><td>Monday</td><td>Closed</td></tr>
+    <tr data-d="2"><td>Tuesday</td><td>7:30 – 16:00</td></tr>
+    <tr data-d="3"><td>Wednesday</td><td>7:30 – 16:00</td></tr>
+    <tr data-d="4"><td>Thursday</td><td>7:30 – 16:00</td></tr>
+    <tr data-d="5"><td>Friday</td><td>7:30 – 17:00</td></tr>
+    <tr data-d="6"><td>Saturday</td><td>8:00 – 17:00</td></tr>
+    <tr data-d="0"><td>Sunday</td><td>8:00 – 14:00</td></tr>
+  </table>
+</section>
+
+<section class="fade">
+  <h2>Good to know</h2>
+  <details><summary>How far ahead should I order a cake?</summary><p>Please order at least 3 days ahead, and 4 weeks for wedding cakes.</p></details>
+  <details><summary>Do you do gluten-free or vegan options?</summary><p>Yes, on request. Tell us when you order and we'll sort it.</p></details>
+  <details><summary>Do you deliver?</summary><p>We deliver within 5 miles for £5, or you can collect from the shop.</p></details>
+</section>
+
+<section id="order" class="contact fade">
+  <h2>Order a special cake</h2>
+  <p class="sub">Tell us the date, size, and flavour you have in mind and we'll reply within a day.</p>
+  <a class="btn" href="mailto:hello@goldencrumb.example?subject=Cake%20order%20enquiry">Email your order</a>
+  <p>Or call 01234 567890</p>
+</section>
+
+<footer>© Golden Crumb Bakery · Example site with placeholder content</footer>
+
+<script>
+  // Menu tabs: clicking a button shows its panel and hides the rest
+  const tabBtns = document.querySelectorAll(".tabs button");
+  const panels = document.querySelectorAll(".panel");
+  tabBtns.forEach(b => b.addEventListener("click", () => {
+    tabBtns.forEach(x => x.classList.toggle("active", x === b));
+    panels.forEach(p => p.classList.toggle("show", p.id === b.dataset.p));
+  }));
+
+  // Highlight today in the opening hours
+  const row = document.querySelector('#hours tr[data-d="' + new Date().getDay() + '"]');
+  if (row) row.classList.add("today");
+
+  // Fade sections in as they scroll into view
+  const els = document.querySelectorAll(".fade");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  } else { els.forEach(el => el.classList.add("in")); }
+</script>
+</body>
+</html>
