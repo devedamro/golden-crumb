@@ -34,16 +34,14 @@
   .logo { font-weight: bold; color: var(--brown); font-size: 1.1rem; }
   .bar nav a { text-decoration: none; margin-left: .9rem; font-size: .9rem; color: var(--brown-2); }
 
-  /* Photo placeholders: replace with <img src="your-photo.jpg"> later */
-  .photo { display: flex; align-items: center; justify-content: center; text-align: center; padding: 1rem;
-           background: linear-gradient(135deg, var(--cream-2), var(--caramel)); color: var(--brown);
-           border-radius: 16px; font-size: .85rem; font-style: italic; min-height: 11rem; }
+  /* Photos: each one fills its space and crops neatly */
+  .photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--cream-2); }
 
   .hero { text-align: center; padding: 3rem 1.5rem 2rem; max-width: 46rem; margin: 0 auto; }
   .hero small { letter-spacing: .15em; text-transform: uppercase; color: var(--caramel); }
   .hero h1 { font-size: 2.5rem; margin: .6rem 0; }
   .hero p { max-width: 32rem; margin: 0 auto 1.4rem; }
-  .hero .photo { min-height: 15rem; margin-top: 2rem; font-size: 1rem; }
+  .hero .photo { aspect-ratio: 2 / 1; margin-top: 2rem; }
 
   .btn { display: inline-block; background: var(--brown); color: var(--cream); padding: .85rem 1.7rem; border-radius: 999px;
          text-decoration: none; font-weight: bold; }
@@ -115,7 +113,7 @@
   <h1>Cakes made for your sweetest moments.</h1>
   <p>Handmade celebration cakes and warm, fresh bakes, baked slowly with real butter and local flour.</p>
   <div class="btn-row"><a class="btn" href="#order">Order a special cake</a><a class="btn alt" href="#menu">See the menu</a></div>
-  <div class="photo">📷 Hero photo: a beautiful celebration cake on a wooden table</div>
+  <img class="photo" src="images/hero.jpg" alt="Celebration cake topped with berries and chocolate drip" width="1400" height="700">
 </div>
 
 <div class="trust"><span>★ Example rating</span><span>🌾 Local flour</span><span>👩‍🍳 Handmade daily</span><span>🎂 Custom orders welcome</span></div>
@@ -124,9 +122,9 @@
   <h2>Our special cakes</h2>
   <p class="sub">Every cake is designed with you and baked to order.</p>
   <div class="grid">
-    <div class="card"><div class="photo">📷 Birthday cake</div><h3>Birthday Cakes</h3><p>Any flavour, any theme. <span class="from">From £35</span></p></div>
-    <div class="card"><div class="photo">📷 Wedding cake</div><h3>Wedding Cakes</h3><p>Tiered and elegant. <span class="from">From £180</span></p></div>
-    <div class="card"><div class="photo">📷 Cupcake box</div><h3>Cupcake Boxes</h3><p>Boxes of 6 or 12. <span class="from">From £16</span></p></div>
+    <div class="card"><img class="photo" src="images/birthday.jpg" alt="Chocolate birthday cake with piped icing roses" width="800" height="600" loading="lazy"><h3>Birthday Cakes</h3><p>Any flavour, any theme. <span class="from">From £35</span></p></div>
+    <div class="card"><img class="photo" src="images/wedding.jpg" alt="Two-tier white wedding cake with flowers" width="800" height="600" loading="lazy"><h3>Wedding Cakes</h3><p>Tiered and elegant. <span class="from">From £180</span></p></div>
+    <div class="card"><img class="photo" src="images/cupcakes.jpg" alt="Box of frosted cupcakes" width="800" height="600" loading="lazy"><h3>Cupcake Boxes</h3><p>Boxes of 6 or 12. <span class="from">From £16</span></p></div>
   </div>
 </section>
 
@@ -164,7 +162,7 @@
 <section class="fade">
   <h2>Our story</h2>
   <div class="story">
-    <div class="photo">📷 Photo: the owner in the bakery</div>
+    <img class="photo" src="images/baking.jpg" alt="Hands kneading dough on a floured worktop" width="900" height="700" loading="lazy">
     <p>Golden Crumb started in a tiny kitchen with one oven and a lot of love. Today we're still family-run, still baking by hand before sunrise, and still making every cake like it's for our own table. When you order from us, you're ordering from neighbours.</p>
   </div>
 </section>
